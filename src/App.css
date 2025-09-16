@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  place-items: center;
+  justify-content: center;
+  background: gray/50;
+  font-family: 'Inter', sans-serif;
+
+}
+
+/* Additional global styles can be added here */
+body{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  width: 100%;
+  flex: auto;
+  background: #121212;
+  color: white;
+
+}
+/* You can add more styles as needed */
+/* For example, styling for headers, buttons, forms, etc. */
+/* Example: */
