@@ -1,23 +1,36 @@
-import React from 'react';
-import Sidebar from '../Components/Sidebar';
-import { adminLinks } from '../utils/Links';
+import React from "react";
+import DashboardLayout from "../Components/DashboardLayout";
+import { SectionCards } from "@/components/section-cards";
+import { ChartAreaInteractive } from "@/components/chart-area-interactive";
+import { DataTable } from "@/components/data-table";
+
 
 const AdminDashboard = () => {
-    return (
-        <div className='flex min-h-screen bg-gray-100'>
-            <Sidebar links={adminLinks} role="Admin" />
-            <main className='flex-1 p-6'>
-                <h1 className='text-2xl font-bold mb-4'>Admin Dashboard</h1>
-                {/* Main content goes here 
-                // For example, overview stats, recent activities, etc.
-                // Will be used as the homepage and will have basic analytics like the
-                // no. of students present transferred  total teachers and general performance of
-                // the school*/}
+  const data = []; // Replace with actual data
+  const columns = [
+    { header: "ID", accessorKey: "id" },
+    { header: "Name", accessorKey: "name" },
+    { header: "Email", accessorKey: "email" },
+    { header: "Role", accessorKey: "role" },
+    { header: "Status", accessorKey: "status" },
+  ];  
 
-                
-                
-                </main>
-        </div>
-    );
-}
+  return (
+    <DashboardLayout >
+      <h1 className="text-2xl font-bold text-black underline mb-4">Admin Dashboard</h1>
+      {/* Overview cards */}
+     
+      <SectionCards />
+      
+      
+      {/* Analytics chart */}
+      <div className="my-6">
+        <ChartAreaInteractive />
+      </div>
+      {/* Data table (optional, for recent activity or stats) */}
+        <DataTable  data= {data} columns={columns}/>
+    </DashboardLayout>
+  );
+};
+
 export default AdminDashboard;

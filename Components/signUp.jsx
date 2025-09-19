@@ -13,15 +13,11 @@ const handleSubmit = async (e) => {
     e.preventDefault();
     const { fullName, email, role } = form;
 
-    const res = await signUp({
-        full_name: fullName,
-        personal_email: email,
-        role: role
-    });
+    const res = await signUp(fullName, email, role);
 
     if (res?.success) {
         alert(`User created successfully, a reset link has been sent to ${email}`);
-        setForm({ fullName: '', email: '', role: 'student' }); // Reset form after successful signup
+        setForm({ fullName: '', email: '', role: 'student' });
     } else {
         alert(`Failed to create user: ${res.error}`);
     }
@@ -35,7 +31,7 @@ const handleSubmit = async (e) => {
     return (
         <div className='flex w-full h-screen bg-gradient-to-br from-indigo-900 to-purple-900 items-center justify-center px-4'>
             <div className='w-full max-w-md bg-[#2a1d61] rounded-3xl shadow-2xl p-8'>
-                <h2 className='text-2xl font-bold text-white mb-6'>Sign Up a new user</h2>
+                <h2 className='text-2xl font-bold text-white mb-6'>Sign Up as a user</h2>
                 <form onSubmit={handleSubmit}>
                     <label className='block text-sm text-white mb-2'>Full Name:</label>
                     <input

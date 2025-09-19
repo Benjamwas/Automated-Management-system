@@ -6,7 +6,13 @@ const AuthContext = createContext();
 export const useAuth = () => useContext(AuthContext);
 
 export function AuthProvider({ children }) {
-    const [user, setUser] = useState(null);
+      const [user, setUser] = useState({
+        full_name: "Dev Admin",
+        role: "admin",
+        email: "admin@example.com",
+        avatar: "/avatars/default.jpg"
+    });
+
     const [token, setToken] = useState(null);
     const [loading, setLoading] = useState(true); // starts as loading
     const [authLoading, setAuthLoading] = useState(false); // for login/signup loading states
